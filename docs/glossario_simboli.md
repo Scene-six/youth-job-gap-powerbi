@@ -1,0 +1,16 @@
+# Glossario dei simboli e delle lettere di stato Eurostat
+
+Nei dataset Eurostat originali, i valori non disponibili sono indicati con `:` oppure `: u` (convertiti in `null` in fase di pulizia), mentre alcuni valori numerici sono accompagnati da lettere di stato (*flag*) che segnalano particolarità metodologiche o statistiche. In Power Query i flag sono stati isolati in colonne dedicate (`unemployed_flag`, `istruzione_flag`, `pil_pps_flag`) per preservare l'integrità delle colonne numeriche.
+
+| Simbolo / Flag | Dove compare nel dataset | Significato ufficiale Eurostat | Trattamento e impatto sull'interpretazione |
+| :--- | :--- | :--- | :--- |
+| **`null`** (nelle colonne flag) | Tutte le colonne flag | **Nessuna segnalazione speciale** (dato regolare) | Indica che il valore numerico corrispondente non presenta rotture di serie, provvisorietà o avvertenze di affidabilità. |
+| **`:`** (nel file grezzo) | Colonne numeriche | **Not available** (dato non disponibile) | Convertito in **`null`** nella colonna numerica; viene escluso automaticamente da medie e grafici senza alterare i risultati. |
+| **`: u` / `:u`** (nel file grezzo) | Colonne numeriche | **Not available due to low reliability** (dato non disponibile per scarsa affidabilità) | Convertito in **`null`** nella colonna numerica; indica che il dato è stato soppresso perché il campione statistico è troppo ridotto per garantirne la pubblicazione. |
+| **`b`** | `unemployed_flag`, `istruzione_flag` | **Break in time series** (rottura nella serie storica) | Valore numerico mantenuto. Segnala un cambio metodologico, di definizione o di confini amministrativi rispetto all'anno precedente (es. 2014 o 2021). |
+| **`u`** | `unemployed_flag`, `istruzione_flag` | **Low reliability** (bassa affidabilità campionaria) | Valore numerico mantenuto. Compare tipicamente in territori molto piccoli o poco popolosi (es. *Ciudad de Ceuta*, *Corse*, *Åland*, *Luxembourg*), dove il campione giovanile è ridotto e il dato ha un margine di incertezza più elevato. |
+| **`bu`** | `unemployed_flag`, `istruzione_flag` | **Break in time series + Low reliability** | Valore numerico mantenuto. Combina una rottura nella serie storica con una bassa affidabilità campionaria. |
+| **`bd`** | `unemployed_flag` | **Break in time series + Definition differs** | Valore numerico mantenuto. Segnala una rottura nella serie storica accompagnata da una lieve differenza nella definizione statistica adottata. |
+| **`bdu`** | `unemployed_flag` | **Break in time series + Definition differs + Low reliability** | Valore numerico mantenuto. Cumula rottura di serie, lieve scostamento di definizione e bassa affidabilità campionaria. |
+| **`p`** | `pil_pps_flag` | **Provisional** (dato provvisorio) | Valore numerico mantenuto. Indica che il dato del PIL per abitante è provvisorio e soggetto a possibili revisioni da parte degli istituti statistici. |
+| **`e`** | Estimated (dato stimato) | Valore numerico mantenuto; segnala una stima statistica in assenza di rilevazione diretta completa. |
